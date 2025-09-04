@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencarian Ayat Qur'an Hybrid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Naskh+Arabic:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-light: #4895ef;
+            --primary-dark: #3a0ca3;
+            --secondary-color: #7209b7;
+            --accent-color: #f72585;
+            --success-color: #4cc9f0;
+            --warning-color: #f9c74f;
+            --danger-color: #f94144;
+            --light-bg: #f8f9fa;
+            --dark-bg: #212529;
+            --card-bg: #ffffff;
+            --text-primary: #2b2d42;
+            --text-secondary: #6c757d;
+            --text-light: #f8f9fa;
+            --border-radius: 12px;
+            --border-radius-sm: 8px;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7ec 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .app-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+
+        .app-header h1 {
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .app-header p {
+            font-weight: 300;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .app-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            line-height: 80px;
+            text-align: center;
+        }
+
+        .app-content {
+            padding: 30px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            background: var(--primary-light);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-size: 0.9rem;
+        }
+
+        .control-section {
+            background: var(--light-bg);
+            border-radius: var(--border-radius-sm);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .control-section:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        textarea, input {
+            width: 100%;
+            padding: 15px;
+            border-radius: var(--border-radius-sm);
+            border: 1px solid #e2e8f0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+            margin-bottom: 15px;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 16px 20px;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: white;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #textSearchButton {
+            background: linear-gradient(to right, var(--primary-color), var(--primary-light));
+        }
+
+        #textSearchButton:hover {
+            background: linear-gradient(to right, var(--primary-dark), var(--primary-color));
+        }
+
+        #recordButton {
+            background: linear-gradient(to right, var(--success-color), #3a86ff);
+        }
+
+        #recordButton:hover {
+            background: linear-gradient(to right, #3a86ff, var(--success-color));
+        }
+
+        #recordButton.recording {
+            background: linear-gradient(to right, var(--accent-color), var(--danger-color));
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(249, 37, 133, 0.6); }
+            70% { box-shadow: 0 0 0 12px rgba(249, 37, 133, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(249, 37, 133, 0); }
+        }
+
+        .status-container {
+            margin-top: 15px;
+            min-height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        #status, #textStatus {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .loading-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: currentColor;
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        #results-container {
+            margin-top: 30px;
+        }
+
+        .query-box {
+            background: linear-gradient(to right, #eef7ff, #e6f2ff);
+            border-radius: var(--border-radius-sm);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .query-box h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-item {
+            background: white;
+            border-radius: var(--border-radius-sm);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 3px solid var(--primary-light);
+        }
+
+        .result-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .result-item h4 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .arabic-text {
+            font-size: 1.8em;
+            line-height: 2;
+            direction: rtl;
+            text-align: right;
+            font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+            margin: 15px 0;
+            padding: 15px;
+            background: #fcfcfc;
+            border-radius: var(--border-radius-sm);
+            border-right: 3px solid var(--primary-light);
+        }
+
+        .result-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .meta-item {
+            background: var(--light-bg);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .score {
+            background: linear-gradient(to right, var(--success-color), #3a86ff);
+            color: white;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #e2e8f0;
+        }
+
+        @media (max-width: 768px) {
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .app-header {
+                padding: 20px;
+            }
+            
+            .app-content {
+                padding: 20px;
+            }
+            
+            .arabic-text {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <div class="app-icon">
+                <i class="fas fa-quran"></i>
+            </div>
+            <h1>Pencarian Ayat Qur'an</h1>
+            <p>Gunakan suara atau teks untuk menemukan ayat Al-Qur'an secara interaktif</p>
+        </div>
+
+        <div class="app-content">
+            <!-- Bagian Input Teks -->
+            <div class="section-title">
+                <i class="fas fa-font"></i>
+                <h3>Pencarian via Teks</h3>
+            </div>
+            <div class="control-section">
+                <textarea id="textQuery" placeholder="Ketik transliterasi Arab di sini... (Contoh: Bismillah hirrohman nirrohim)"></textarea>
+                <div class="button-group">
+                    <button id="textSearchButton">
+                        <i class="fas fa-search"></i>
+                        Cari Teks
+                    </button>
+                </div>
+                <div class="status-container">
+                    <div id="textStatus"></div>
+                </div>
+            </div>
+            
+            <!-- Bagian Input Audio Real-time -->
+            <div class="section-title">
+                <i class="fas fa-microphone"></i>
+                <h3>Pencarian via Suara</h3>
+            </div>
+            <div class="control-section">
+                <div class="button-group">
+                    <button id="recordButton">
+                        <i class="fas fa-microphone"></i>
+                        Mulai Merekam
+                    </button>
+                </div>
+                <div class="status-container">
+                    <div id="status">Status: Menunggu</div>
+                </div>
+            </div>
+
+            <!-- Wadah untuk menampilkan semua hasil -->
+            <div id="results-container"></div>
+        </div>
+    </div>
+
+    <script>
+    // === Selektor DOM ===
+    const textQueryInput = document.getElementById('textQuery');
+    const textSearchButton = document.getElementById('textSearchButton');
+    const textStatusEl = document.getElementById('textStatus');
+    
+    const recordButton = document.getElementById('recordButton');
+    const statusEl = document.getElementById('status');
+    const resultsContainer = document.getElementById('results-container');
+    
+    // === State untuk Perekaman ===
+    let isRecording = false;
+    let mediaRecorder;
+    let audioChunks = [];
+    let mediaStream;
+
+    // === Fungsi Tampilan (Reusable) ===
+    function showLoading(element, message) {
+        element.innerHTML = `${message} <span class="loading-dots"><span></span><span></span><span></span></span>`;
+        element.style.color = '#4361ee';
+    }
+
+    function showError(element, message) {
+        element.innerHTML = `<i class="fas fa-exclamation-circle"></i> Error: ${message}`;
+        element.style.color = 'var(--danger-color)';
+    }
+
+    function clearStatus(element) {
+        element.textContent = '';
+    }
+
+    function renderResults(data, container) {
+        container.innerHTML = ''; // Hapus hasil sebelumnya
+        
+        let queryBoxHtml = '';
+        if (data.transcription) { // Hasil dari Audio
+            queryBoxHtml = `
+                <div class="query-box">
+                    <h3><i class="fas fa-language"></i> Hasil Analisis Audio</h3>
+                    <p><strong>Teks Arab:</strong></p>
+                    <p class="arabic-text">${data.transcription.arabic}</p>
+                    <hr>
+                    <p><strong>Query Pencarian (Latin):</strong> <em>"${data.transcription.latin}"</em></p>
+                </div>`;
+        } else { // Hasil dari Teks
+            queryBoxHtml = `
+                <div class="query-box">
+                    <h3><i class="fas fa-language"></i> Hasil Analisis Teks</h3>
+                    <p><strong>Query Pencarian Digunakan:</strong> <em>"${data.query}"</em></p>
+                </div>`;
+        }
+
+        let searchResultsHtml = '<div class="section-title"><i class="fas fa-list-ul"></i><h3>Hasil Pencocokan Ayat</h3></div>';
+        if (data.search && data.search.length > 0) {
+            data.search.forEach(item => {
+                searchResultsHtml += `
+                    <div class="result-item">
+                        <h4><i class="fas fa-verse"></i> Surat ${item.surah} Ayat ${item.ayah}</h4>
+                        <p class="arabic-text">${item.arabic}</p>
+                        <div class="result-meta">
+                            <span class="meta-item"><i class="fas fa-language"></i> ${item.latin}</span>
+                            <span class="meta-item score"><i class="fas fa-chart-line"></i> Skor: ${item.score}</span>
+                        </div>
+                        <p><strong><i class="fas fa-book"></i> Terjemahan:</strong> ${item.translation}</p>
+                    </div>`;
+            });
+        } else {
+            searchResultsHtml += `
+                <div class="no-results">
+                    <i class="fas fa-search"></i>
+                    <h3>Tidak ditemukan hasil yang cocok</h3>
+                    <p>Coba gunakan kata kunci yang lebih spesifik atau periksa ejaan</p>
+                </div>`;
+        }
+
+        container.innerHTML = queryBoxHtml + searchResultsHtml;
+    }
+
+    // === Logika Pencarian Teks ===
+    async function searchText() {
+        const query = textQueryInput.value.trim();
+        if (!query) {
+            showError(textStatusEl, "Kolom pencarian tidak boleh kosong.");
+            return;
+        }
+
+        showLoading(textStatusEl, "Mencari");
+        textSearchButton.disabled = true;
+
+        try {
+            const response = await fetch('/search_text', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query: query })
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                throw new Error(errData.error || `HTTP error! Status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            renderResults(data, resultsContainer);
+            clearStatus(textStatusEl);
+
+        } catch (error) {
+            console.error('Error saat pencarian teks:', error);
+            showError(textStatusEl, error.message);
+        } finally {
+            textSearchButton.disabled = false;
+        }
+    }
+    
+    // === Logika Perekaman Audio ===
+    async function startRecording() {
+        try {
+            mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            isRecording = true;
+            recordButton.innerHTML = `<i class="fas fa-stop"></i> Berhenti Merekam`;
+            recordButton.classList.add('recording');
+            showLoading(statusEl, "Mendengarkan");
+            audioChunks = [];
+            
+            mediaRecorder = new MediaRecorder(mediaStream);
+            mediaRecorder.ondataavailable = event => audioChunks.push(event.data);
+            mediaRecorder.onstop = sendAudioToServer;
+            mediaRecorder.start();
+
+        } catch (error) {
+            console.error("Error akses mikrofon:", error);
+            showError(statusEl, "Izin mikrofon ditolak atau tidak tersedia.");
+        }
+    }
+
+    function stopRecording() {
+        if (!mediaRecorder || !isRecording) return;
+        
+        isRecording = false;
+        recordButton.innerHTML = `<i class="fas fa-microphone"></i> Mulai Merekam`;
+        recordButton.classList.remove('recording');
+        showLoading(statusEl, "Memproses audio");
+        
+        mediaRecorder.stop();
+        mediaStream.getTracks().forEach(track => track.stop());
+    }
+
+    async function sendAudioToServer() {
+        if (audioChunks.length === 0) {
+             showError(statusEl, "Tidak ada suara yang direkam.");
+             return;
+        }
+
+        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+        const formData = new FormData();
+        formData.append('audio_data', audioBlob);
+
+        try {
+            const response = await fetch('/process_realtime_audio', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                throw new Error(errData.error || `HTTP error! Status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            renderResults(data, resultsContainer);
+            statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Status: Menunggu`;
+
+        } catch(error) {
+            console.error('Error saat proses audio:', error);
+            showError(statusEl, error.message);
+        }
+    }
+
+    // === Event Listeners ===
+    textSearchButton.addEventListener('click', searchText);
+    textQueryInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault(); // Mencegah baris baru di textarea
+            searchText();
+        }
+    });
+    
+    recordButton.addEventListener('click', () => {
+        isRecording ? stopRecording() : startRecording();
+    });
+
+    </script>
+</body>
+</html>
